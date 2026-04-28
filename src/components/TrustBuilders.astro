@@ -1,0 +1,105 @@
+---
+const reasons = [
+  {
+    title: "Garantie scrisa",
+    description: "Interventiile sunt trecute pe deviz, iar garantia ramane clara dupa ce pleci din service.",
+  },
+  {
+    title: "Pret comunicat",
+    description: "Nu incepem lucrarea fara acordul tau asupra costului estimativ si a pieselor necesare.",
+  },
+  {
+    title: "Explicatii normale",
+    description: "Iti spunem problema pe intelesul tau, nu intr-un limbaj facut sa vanda piese in plus.",
+  },
+  {
+    title: "Atelier local",
+    description: "Lucram pentru soferi din Botosani, cu programari rapide si acces usor din oras.",
+  },
+];
+---
+
+<section class="trust section" id="despre-noi">
+  <div class="container trust__inner">
+    <div class="trust__header">
+      <span class="eyebrow">De ce noi</span>
+      <h2 class="section-heading">Incredere construita din lucruri verificabile.</h2>
+    </div>
+
+    <div class="trust__grid">
+      {reasons.map((reason, index) => (
+        <article class="trust-item">
+          <span class="trust-item__num">0{index + 1}</span>
+          <h3>{reason.title}</h3>
+          <p>{reason.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust {
+    background: var(--c-bg);
+  }
+
+  .trust__inner {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.86fr) minmax(0, 1.14fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .trust__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
+  }
+
+  .trust-item {
+    min-height: 190px;
+    padding: var(--sp-6);
+    background: var(--c-bg-card);
+    border: 1px solid var(--c-border);
+    border-radius: 3px;
+  }
+
+  .trust-item__num {
+    display: block;
+    margin-bottom: var(--sp-4);
+    color: var(--c-accent);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 0.8;
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trust-item h3 {
+    color: var(--c-text);
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    line-height: 1.08;
+    text-transform: uppercase;
+  }
+
+  .trust-item p {
+    margin-top: var(--sp-3);
+    color: var(--c-text-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 860px) {
+    .trust__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .trust__grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+    }
+  }
+</style>

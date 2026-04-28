@@ -1,0 +1,96 @@
+---
+const cars = [
+  {
+    label: "Diagnoza pe elevator",
+    src: "/images/car-lift.jpg",
+    alt: "Masina ridicata pe elevator intr-un garaj auto",
+  },
+  {
+    label: "Lucrari de atelier",
+    src: "/images/car-service-1.jpg",
+    alt: "Masini in lucru intr-un atelier auto",
+  },
+  {
+    label: "Spalare si verificare",
+    src: "/images/car-service-2.jpg",
+    alt: "Masina alba intr-o hala de spalare si verificare",
+  },
+];
+---
+
+<section class="car-gallery" aria-label="Galerie imagini auto">
+  <div class="container car-gallery__grid">
+    {cars.map((car) => (
+      <figure class="car-shot">
+        <img src={car.src} alt={car.alt} loading="lazy" decoding="async" />
+        <figcaption>{car.label}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .car-gallery {
+    background: var(--c-bg);
+    padding-block: var(--sp-8) clamp(4rem, 6vw, 5.5rem);
+  }
+
+  .car-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-4);
+  }
+
+  .car-shot {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    background: var(--c-bg-card);
+    border: 1px solid var(--c-border);
+    border-radius: 3px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .car-shot::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 54%;
+    background: linear-gradient(180deg, transparent, rgb(17 19 22 / 0.64));
+    pointer-events: none;
+  }
+
+  .car-shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: saturate(0.96) contrast(1.02) brightness(1);
+    transition: transform var(--ease), filter var(--ease);
+  }
+
+  .car-shot:hover img {
+    transform: scale(1.04);
+    filter: saturate(1.02) contrast(1.04) brightness(1.02);
+  }
+
+  .car-shot figcaption {
+    position: absolute;
+    left: var(--sp-4);
+    bottom: var(--sp-4);
+    z-index: 1;
+    color: var(--c-text-inverted);
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: var(--fw-bold);
+    line-height: 1.05;
+    text-transform: uppercase;
+    max-width: 12ch;
+  }
+
+  @media (max-width: 760px) {
+    .car-gallery__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

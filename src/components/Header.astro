@@ -1,0 +1,215 @@
+---
+const navLinks = [
+  { label: "Servicii", href: "#servicii" },
+  { label: "Atelier", href: "#despre" },
+  { label: "ITP", href: "#itp" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="/" class="header__logo" aria-label="IanyRoute acasa">
+      <span class="header__mark" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <rect x="2" y="2" width="26" height="26" rx="7" fill="currentColor"/>
+          <path d="M7 18.5L9.4 12H20.6L23 18.5" stroke="var(--c-text-inverted)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 18.5H22" stroke="var(--c-text-inverted)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="10.4" cy="19.2" r="1.7" fill="var(--c-text-inverted)"/>
+          <circle cx="19.6" cy="19.2" r="1.7" fill="var(--c-text-inverted)"/>
+        </svg>
+      </span>
+      <span class="header__logo-text">Iany<strong>Route</strong></span>
+    </a>
+
+    <button class="header__hamburger" id="menuToggle" aria-label="Deschide meniul" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M4 7H18M4 15H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <nav class="header__nav" id="mainNav" aria-label="Navigare principala">
+      <ul class="header__nav-list" role="list">
+        {navLinks.map(({ label, href }) => (
+          <li>
+            <a class="header__nav-link" href={href}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="tel:0700000000" class="header__phone">
+      <span>Programari</span>
+      <strong>0700 000 000</strong>
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgb(255 255 255 / 0.9);
+    border-bottom: 1px solid var(--c-border);
+    backdrop-filter: blur(14px);
+  }
+
+  .header__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    min-height: 72px;
+  }
+
+  .header__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    flex-shrink: 0;
+  }
+
+  .header__mark {
+    color: var(--c-primary);
+    display: inline-flex;
+  }
+
+  .header__logo-text {
+    color: var(--c-text);
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: var(--fw-bold);
+    text-transform: uppercase;
+    letter-spacing: 0;
+  }
+
+  .header__logo-text strong {
+    color: var(--c-accent);
+  }
+
+  .header__nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .header__nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .header__nav-link {
+    display: block;
+    padding: 0.62rem 0.85rem;
+    color: var(--c-text-muted);
+    border-radius: 2px;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: var(--fw-bold);
+    text-transform: uppercase;
+    transition: color var(--ease), background var(--ease);
+  }
+
+  .header__nav-link:hover {
+    color: var(--c-accent);
+    background: rgb(228 0 43 / 0.06);
+  }
+
+  .header__phone {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+
+  .header__phone span {
+    color: var(--c-text-light);
+    font-size: 0.76rem;
+    font-weight: var(--fw-semi);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .header__phone strong {
+    color: var(--c-text);
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    letter-spacing: 0;
+    margin-top: 0.18rem;
+  }
+
+  .header__hamburger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: #ffffff;
+    border: 1px solid var(--c-border);
+    color: var(--c-text);
+    border-radius: 2px;
+    padding: 0;
+    margin-left: auto;
+  }
+
+  @media (max-width: 768px) {
+    .header__inner {
+      min-height: 64px;
+    }
+
+    .header__hamburger {
+      display: inline-flex;
+      position: fixed;
+      right: auto;
+      left: min(330px, calc(100vw - 3.75rem));
+      top: 0.62rem;
+      transform: none;
+      margin-left: 0;
+    }
+
+    .header__nav {
+      display: none;
+      position: absolute;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: rgb(255 255 255 / 0.98);
+      border-bottom: 1px solid var(--c-border);
+      padding: var(--sp-3) var(--gutter) var(--sp-4);
+    }
+
+    .header__nav.is-open {
+      display: flex;
+    }
+
+    .header__nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .header__nav-link {
+      padding: var(--sp-4);
+      font-size: 1.02rem;
+    }
+
+    .header__phone {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('menuToggle')!;
+  const nav = document.getElementById('mainNav')!;
+
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>
