@@ -1,15 +1,19 @@
 ---
+import { withBase } from "../utils/paths";
+
 const navLinks = [
   { label: "Servicii", href: "#servicii" },
   { label: "Atelier", href: "#despre" },
   { label: "ITP", href: "#itp" },
   { label: "Contact", href: "#contact" },
 ];
+
+const homeHref = withBase();
 ---
 
 <header class="header">
   <div class="container header__inner">
-    <a href="/" class="header__logo" aria-label="IanyRoute acasa">
+    <a href={homeHref} class="header__logo" aria-label="IanyRoute acasa">
       <span class="header__mark" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
           <rect x="2" y="2" width="26" height="26" rx="7" fill="currentColor"/>

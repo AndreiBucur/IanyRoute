@@ -37,6 +37,21 @@ npm run preview
 
 ## Publish
 
+### GitHub Pages
+
+This repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml`.
+
+1. Push the project to a GitHub repository.
+2. In GitHub, open `Settings` -> `Pages`.
+3. Set `Build and deployment` -> `Source` to `GitHub Actions`.
+4. Push to the `main` branch, or run the `Deploy to GitHub Pages` workflow manually.
+
+The workflow builds the site with `BASE_PATH` set to the repository name, which is required for project pages such as `https://username.github.io/IanyRouteAstro/`.
+
+For a custom domain or a `username.github.io` repository, set `BASE_PATH=/` when building.
+
+### Other Static Hosts
+
 Deploy the contents of `dist/` to any static hosting provider, such as Netlify, Vercel, Cloudflare Pages, or a conventional web host.
 
 Recommended build settings:

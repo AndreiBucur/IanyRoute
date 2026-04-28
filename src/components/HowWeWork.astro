@@ -1,13 +1,17 @@
 ---
+import { withBase } from "../utils/paths";
+
 const points = [
   "Diagnoza se face inaintea schimbarii pieselor.",
   "Costul estimativ se comunica inainte de interventie.",
   "Piesele si manopera raman trecute pe deviz.",
   "Masina pleaca doar dupa verificarea lucrarii.",
 ];
+
+const backgroundImage = `url("${withBase("images/car-service-1.jpg")}")`;
 ---
 
-<section class="hww section section--dark" id="despre">
+<section class="hww section section--dark" id="despre" style={`--hww-bg: ${backgroundImage}`}>
   <div class="container hww__inner">
     <div class="hww__copy">
       <span class="eyebrow">Atelierul</span>
@@ -47,7 +51,7 @@ const points = [
     content: "";
     position: absolute;
     inset: 0;
-    background: url("/images/car-service-1.jpg") left center / 50% 100% no-repeat;
+    background: var(--hww-bg) left center / 50% 100% no-repeat;
     filter: saturate(0.9) contrast(1.02) brightness(1.06);
     opacity: 0.28;
   }

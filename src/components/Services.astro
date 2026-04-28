@@ -1,22 +1,24 @@
 ---
+import { withBase } from "../utils/paths";
+
 const services = [
   {
     title: "Mecanica auto",
     description: "Revizii, frane, suspensie, distributie, ambreiaj si interventii de intretinere pentru masini de zi cu zi.",
     meta: "Deviz inainte de lucru",
-    image: "/images/car-service-1.jpg",
+    image: withBase("images/car-service-1.jpg"),
   },
   {
     title: "Electrica auto",
     description: "Diagnoza computerizata, baterie, alternator, senzori, martori de bord si verificari pe instalatia electrica.",
     meta: "Tester si verificari la fata locului",
-    image: "/images/car-service-2.jpg",
+    image: withBase("images/car-service-2.jpg"),
   },
   {
     title: "ITP autorizat",
     description: "Inspectie tehnica periodica in statie autorizata, cu verificari complete si rezultat comunicat clar.",
     meta: "Autorizat RAR",
-    image: "/images/car-lift.jpg",
+    image: withBase("images/car-lift.jpg"),
   },
 ];
 ---

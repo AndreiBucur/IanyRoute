@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../utils/paths";
+
 const links = [
   { label: "Servicii", href: "#servicii" },
   { label: "Atelier", href: "#despre" },
@@ -34,12 +36,14 @@ const contactItems = [
     icon: "pin",
   },
 ];
+
+const homeHref = withBase();
 ---
 
 <footer class="footer" role="contentinfo">
   <div class="container footer__main">
     <section class="footer__column footer__brand" aria-labelledby="footer-brand">
-      <a href="/" class="footer__logo" id="footer-brand" aria-label="IanyRoute acasa">
+      <a href={homeHref} class="footer__logo" id="footer-brand" aria-label="IanyRoute acasa">
         Iany<strong>Route</strong>
       </a>
       <p>Service auto in Botosani pentru mecanica, electrica si ITP, cu deviz clar si programari rapide.</p>
@@ -118,7 +122,7 @@ const contactItems = [
 
   <div class="footer__bar">
     <div class="container footer__bar-inner">
-      <a href="/" class="footer__bar-logo" aria-label="IanyRoute acasa">
+      <a href={homeHref} class="footer__bar-logo" aria-label="IanyRoute acasa">
         <span aria-hidden="true">
           <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
             <rect x="2" y="2" width="26" height="26" rx="7" fill="currentColor"/>
