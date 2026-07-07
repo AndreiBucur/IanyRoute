@@ -5,6 +5,6 @@ const base = process.env.BASE_PATH ?? '/';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://andreibucur.github.io',
+  site: 'https://ianyroute.ro',
   base,
 });
