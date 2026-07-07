@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ServiceDetailPage from "../../components/ServiceDetailPage.astro";
+
+const service = {
+  eyebrow: "Electronică auto",
+  title: "Diagnoză pentru martori de bord și probleme electrice.",
+  intro: "Verificăm erorile afișate în bord, bateria, alternatorul, senzorii și problemele electrice care pot apărea la pornire sau în mers. Testerul ajută la identificarea erorilor, iar verificările practice arată mai clar ce trebuie urmărit.",
+  image: "/images/car-service-2.jpg",
+  imageAlt: "Diagnoză auto computerizată într-un service auto",
+  facts: [
+    { label: "Diagnoză", value: "Computerizată" },
+    { label: "Verificări", value: "Baterie, alternator, senzori" },
+    { label: "Probleme", value: "Martori bord și pornire" },
+  ],
+  processTitle: "Cum verificăm",
+  steps: [
+    "Notăm simptomele și martorii aprinși în bord.",
+    "Conectăm testerul și citim erorile relevante.",
+    "Verificăm bateria, încărcarea și componentele suspecte.",
+    "Îți explicăm ce am găsit și ce pași pot urma.",
+  ],
+  ctaTitle: "Ai martori aprinși în bord?",
+  ctaText: "O verificare poate ajuta la identificarea problemei înainte să schimbi piese la întâmplare.",
+};
+---
+
+<Layout title="Electronică Auto și Diagnoză | IanyRoute" description="Diagnoză auto și electronică auto în Botoșani pentru martori de bord, senzori, baterie, alternator și probleme electrice.">
+  <Header />
+  <main>
+    <ServiceDetailPage service={service} />
+  </main>
+  <Footer />
+</Layout>

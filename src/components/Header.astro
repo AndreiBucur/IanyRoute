@@ -2,10 +2,14 @@
 import { withBase } from "../utils/paths";
 
 const navLinks = [
-  { label: "Servicii", href: "#servicii" },
-  { label: "Atelier", href: "#despre" },
-  { label: "ITP", href: "#itp" },
-  { label: "Contact", href: "#contact" },
+  { label: "Atelier", href: "/#despre" },
+  { label: "Contact", href: "/#contact" },
+];
+
+const serviceLinks = [
+  { label: "ITP", href: "/servicii/itp" },
+  { label: "Mecanică", href: "/servicii/mecanica" },
+  { label: "Electronică", href: "/servicii/electronica" },
 ];
 
 const homeHref = withBase();
@@ -34,17 +38,30 @@ const homeHref = withBase();
 
     <nav class="header__nav" id="mainNav" aria-label="Navigare principala">
       <ul class="header__nav-list" role="list">
+        <li class="header__nav-item header__nav-item--services">
+          <a class="header__nav-link header__nav-link--services" href={withBase("/#servicii")} aria-haspopup="true" aria-expanded="false">
+            Servicii
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3.5 5.4L7 8.7L10.5 5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <ul class="header__dropdown" role="list">
+            {serviceLinks.map(({ label, href }) => (
+              <li><a href={withBase(href)}>{label}</a></li>
+            ))}
+          </ul>
+        </li>
         {navLinks.map(({ label, href }) => (
           <li>
-            <a class="header__nav-link" href={href}>{label}</a>
+            <a class="header__nav-link" href={withBase(href)}>{label}</a>
           </li>
         ))}
       </ul>
     </nav>
 
-    <a href="tel:0700000000" class="header__phone">
-      <span>Programari</span>
-      <strong>0700 000 000</strong>
+    <a href="tel:+40752335641" class="header__phone">
+      <span>Programări</span>
+      <strong>0752 335 641</strong>
     </a>
   </div>
 </header>
@@ -65,7 +82,7 @@ const homeHref = withBase();
     position: relative;
     display: flex;
     align-items: center;
-    gap: var(--sp-8);
+    gap: clamp(1rem, 2.4vw, var(--sp-8));
     min-height: 72px;
   }
 
@@ -103,16 +120,18 @@ const homeHref = withBase();
   .header__nav-list {
     display: flex;
     align-items: center;
-    gap: var(--sp-2);
+    gap: clamp(0.15rem, 0.7vw, var(--sp-2));
   }
 
   .header__nav-link {
-    display: block;
-    padding: 0.62rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.62rem clamp(0.45rem, 0.82vw, 0.85rem);
     color: var(--c-text-muted);
     border-radius: 2px;
     font-family: var(--font-display);
-    font-size: 0.96rem;
+    font-size: clamp(0.84rem, 0.9vw, 0.96rem);
     font-weight: var(--fw-bold);
     text-transform: uppercase;
     transition: color var(--ease), background var(--ease);
@@ -121,6 +140,54 @@ const homeHref = withBase();
   .header__nav-link:hover {
     color: var(--c-accent);
     background: rgb(228 0 43 / 0.06);
+  }
+
+  .header__nav-item {
+    position: relative;
+  }
+
+  .header__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: grid;
+    min-width: 12rem;
+    padding: var(--sp-2);
+    background: rgb(255 255 255 / 0.98);
+    border: 1px solid var(--c-border);
+    border-radius: 3px;
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity var(--ease), visibility var(--ease), transform var(--ease);
+  }
+
+  .header__dropdown a {
+    display: block;
+    padding: 0.72rem 0.85rem;
+    color: var(--c-text-muted);
+    border-radius: 2px;
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: var(--fw-bold);
+    text-transform: uppercase;
+    transition: color var(--ease), background var(--ease);
+  }
+
+  .header__dropdown a:hover,
+  .header__dropdown a:focus-visible {
+    color: var(--c-accent);
+    background: rgb(228 0 43 / 0.06);
+  }
+
+  .header__nav-item--services:hover .header__dropdown,
+  .header__nav-item--services:focus-within .header__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
   }
 
   .header__phone {
@@ -198,8 +265,27 @@ const homeHref = withBase();
     }
 
     .header__nav-link {
+      justify-content: space-between;
       padding: var(--sp-4);
       font-size: 1.02rem;
+    }
+
+    .header__dropdown {
+      position: static;
+      display: none;
+      min-width: 0;
+      margin: -0.25rem var(--sp-4) var(--sp-2);
+      padding: var(--sp-2);
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      pointer-events: auto;
+      box-shadow: none;
+      background: var(--c-bg-section);
+    }
+
+    .header__nav-item--services.is-open .header__dropdown {
+      display: grid;
     }
 
     .header__phone {
@@ -211,9 +297,19 @@ const homeHref = withBase();
 <script>
   const toggle = document.getElementById('menuToggle')!;
   const nav = document.getElementById('mainNav')!;
+  const servicesItem = document.querySelector('.header__nav-item--services');
+  const servicesLink = document.querySelector<HTMLAnchorElement>('.header__nav-link--services');
 
   toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('is-open');
     toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  servicesLink?.addEventListener('click', (event) => {
+    if (!window.matchMedia('(max-width: 768px)').matches) return;
+
+    event.preventDefault();
+    const open = servicesItem?.classList.toggle('is-open') ?? false;
+    servicesLink.setAttribute('aria-expanded', String(open));
   });
 </script>

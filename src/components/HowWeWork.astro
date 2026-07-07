@@ -2,29 +2,29 @@
 import { withBase } from "../utils/paths";
 
 const points = [
-  "Diagnoza se face inaintea schimbarii pieselor.",
-  "Costul estimativ se comunica inainte de interventie.",
-  "Piesele si manopera raman trecute pe deviz.",
-  "Masina pleaca doar dupa verificarea lucrarii.",
+  "Verificăm simptomele descrise de șofer.",
+  "Folosim diagnoză și verificări practice, acolo unde este nevoie.",
+  "Explicăm pe înțelesul clientului ce am observat.",
+  "Recomandăm pașii următori în funcție de problemă.",
 ];
 
-const backgroundImage = `url("${withBase("images/car-service-1.jpg")}")`;
+const backgroundImage = `url("${withBase("/images/car-service-1.jpg")}")`;
 ---
 
-<section class="hww section section--dark" id="despre" style={`--hww-bg: ${backgroundImage}`}>
+<section class="hww section section--dark" id="despre" style={`--hww-bg: ${backgroundImage};`}>
   <div class="container hww__inner">
     <div class="hww__copy">
       <span class="eyebrow">Atelierul</span>
-      <h2 class="section-heading">Mai putin spectacol, mai multa metoda.</h2>
+      <h2 class="section-heading">Verificăm mașina pas cu pas.</h2>
       <p class="hww__lead">
-        Service-ul bun nu se vede in promisiuni mari. Se vede in ordine, masuratori, explicatii clare si lucrari care nu revin dupa doua zile.
+        Fiecare problemă auto are nevoie de o verificare corectă înainte de intervenție. Ne uităm la simptome, facem verificările necesare și explicăm ce poate fi făcut în continuare, în funcție de situația mașinii.
       </p>
     </div>
 
     <div class="hww__panel">
       <div class="hww__panel-top">
-        <span>Standard de lucru</span>
-        <strong>4 verificari</strong>
+        <span>Mod de lucru</span>
+        <strong>4 verificări</strong>
       </div>
       <ul class="hww__points" role="list">
         {points.map((point) => (

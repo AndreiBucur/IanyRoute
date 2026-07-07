@@ -3,19 +3,19 @@ import { withBase } from "../utils/paths";
 
 const cars = [
   {
-    label: "Diagnoza pe elevator",
-    src: withBase("images/car-lift.jpg"),
-    alt: "Masina ridicata pe elevator intr-un garaj auto",
+    label: "Diagnoză pe elevator",
+    src: "/images/car-lift.jpg",
+    alt: "Mașină ridicată pe elevator într-un garaj auto",
   },
   {
-    label: "Lucrari de atelier",
-    src: withBase("images/car-service-1.jpg"),
-    alt: "Masini in lucru intr-un atelier auto",
+    label: "Lucrări de atelier",
+    src: "/images/car-service-1.jpg",
+    alt: "Mașini în lucru într-un atelier auto",
   },
   {
-    label: "Spalare si verificare",
-    src: withBase("images/car-service-2.jpg"),
-    alt: "Masina alba intr-o hala de spalare si verificare",
+    label: "Spălare și verificare",
+    src: "/images/car-service-2.jpg",
+    alt: "Mașină albă într-o hală de spălare și verificare",
   },
 ];
 ---
@@ -24,7 +24,7 @@ const cars = [
   <div class="container car-gallery__grid">
     {cars.map((car) => (
       <figure class="car-shot">
-        <img src={car.src} alt={car.alt} loading="lazy" decoding="async" />
+        <img src={withBase(car.src)} alt={car.alt} loading="lazy" decoding="async" />
         <figcaption>{car.label}</figcaption>
       </figure>
     ))}

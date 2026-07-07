@@ -1,27 +1,22 @@
 ---
 import { withBase } from "../utils/paths";
 
-const links = [
-  { label: "Servicii", href: "#servicii" },
-  { label: "Atelier", href: "#despre" },
-  { label: "ITP", href: "#itp" },
-  { label: "Contact", href: "#contact" },
-];
+const googleMapsUrl = "https://share.google/WmNputyuXMNomVOBL";
 
 const serviceLinks = [
-  "Diagnoza auto",
-  "Mecanica",
-  "Electrica",
-  "Frane",
-  "Suspensie",
-  "Revizii",
+  { label: "ITP", href: "/servicii/itp" },
+  { label: "Mecanică", href: "/servicii/mecanica" },
+  { label: "Electronică", href: "/servicii/electronica" },
+  { label: "Frâne", href: "/servicii/mecanica" },
+  { label: "Suspensie", href: "/servicii/mecanica" },
+  { label: "Diagnoză auto", href: "/servicii/electronica" },
 ];
 
 const contactItems = [
   {
-    label: "Programari",
-    value: "0700 000 000",
-    href: "tel:0700000000",
+    label: "Programări",
+    value: "0752 335 641",
+    href: "tel:+40752335641",
     icon: "phone",
   },
   {
@@ -31,8 +26,9 @@ const contactItems = [
     icon: "mail",
   },
   {
-    label: "Locatie",
-    value: "Botosani, Romania",
+    label: "Locație",
+    value: "Vezi pe Google Maps",
+    href: googleMapsUrl,
     icon: "pin",
   },
 ];
@@ -46,14 +42,14 @@ const homeHref = withBase();
       <a href={homeHref} class="footer__logo" id="footer-brand" aria-label="IanyRoute acasa">
         Iany<strong>Route</strong>
       </a>
-      <p>Service auto in Botosani pentru mecanica, electrica si ITP, cu deviz clar si programari rapide.</p>
+      <p>Service auto în Botoșani pentru mecanică, electronică auto, diagnoză și ITP. Programări telefonice pentru verificări și intervenții auto.</p>
     </section>
 
     <nav class="footer__column footer__services" aria-label="Servicii footer">
       <h2>Servicii</h2>
       <ul role="list">
         {serviceLinks.map((service) => (
-          <li><a href="#servicii">{service}</a></li>
+          <li><a href={withBase(service.href)}>{service.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -99,22 +95,13 @@ const homeHref = withBase();
       </address>
     </section>
 
-    <nav class="footer__column footer__nav" aria-label="Navigare footer">
-      <h2>Exploreaza</h2>
-      <ul role="list">
-        {links.map((link) => (
-          <li><a href={link.href}>{link.label}</a></li>
-        ))}
-      </ul>
-    </nav>
-
     <section class="footer__column footer__map" aria-labelledby="footer-map">
-      <h2 id="footer-map">Harta</h2>
+      <h2 id="footer-map">Hartă</h2>
       <iframe
         title="IanyRoute pe Google Maps"
-        src="https://www.google.com/maps?q=Botosani%2C%20Romania&output=embed"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2684.663954492481!2d26.68498697694077!3d47.710361371199646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4734e91d484fda8f%3A0xedc4e50ec086e166!2sIany%20Route!5e0!3m2!1sen!2sus!4v1783422560179!5m2!1sen!2sus"
         loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
+        referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen
       ></iframe>
     </section>
@@ -135,7 +122,7 @@ const homeHref = withBase();
         Iany<strong>Route</strong>
       </a>
       <span>&copy; 2026 IanyRoute. Toate drepturile rezervate.</span>
-      <a class="footer__bar-phone" href="tel:0700000000">Programari: 0700 000 000</a>
+      <a class="footer__bar-phone" href="tel:+40752335641">Programări: 0752 335 641</a>
     </div>
   </div>
 </footer>
@@ -169,7 +156,7 @@ const homeHref = withBase();
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(190px, 0.9fr) minmax(140px, 0.65fr) minmax(255px, 1fr) minmax(135px, 0.55fr) minmax(260px, 1.05fr);
+    grid-template-columns: minmax(190px, 0.9fr) minmax(140px, 0.65fr) minmax(255px, 1fr) minmax(260px, 1.05fr);
     gap: clamp(1.75rem, 4vw, 3.5rem);
     padding-block: clamp(4rem, 7vw, 6.5rem);
   }
@@ -216,14 +203,12 @@ const homeHref = withBase();
     line-height: 1.65;
   }
 
-  .footer__services ul,
-  .footer__nav ul {
+  .footer__services ul {
     display: grid;
     gap: var(--sp-3);
   }
 
-  .footer__services a,
-  .footer__nav a {
+  .footer__services a {
     display: inline-flex;
     align-items: center;
     gap: var(--sp-2);
@@ -232,8 +217,7 @@ const homeHref = withBase();
     transition: color var(--ease);
   }
 
-  .footer__services a::before,
-  .footer__nav a::before {
+  .footer__services a::before {
     content: "";
     width: 0.45rem;
     height: 0.45rem;
@@ -244,13 +228,11 @@ const homeHref = withBase();
   }
 
   .footer__services a:hover,
-  .footer__nav a:hover,
   .footer__contact-item:hover {
     color: var(--c-primary);
   }
 
-  .footer__services a:hover::before,
-  .footer__nav a:hover::before {
+  .footer__services a:hover::before {
     opacity: 1;
     transform: skewX(-18deg) translateX(2px);
   }

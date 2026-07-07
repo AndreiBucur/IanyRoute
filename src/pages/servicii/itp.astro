@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ServiceDetailPage from "../../components/ServiceDetailPage.astro";
+
+const service = {
+  eyebrow: "ITP",
+  title: "Inspecție tehnică periodică pentru autoturisme.",
+  intro: "Pentru ITP ai nevoie de documentele mașinii, RCA valabil și o programare telefonică. Verificările se fac conform procedurii, iar la final primești rezultatul inspecției.",
+  image: "/images/car-lift.jpg",
+  imageAlt: "Autoturism verificat într-o stație ITP",
+  facts: [
+    { label: "Durată", value: "Aproximativ 30-45 min" },
+    { label: "Programări", value: "Telefonic" },
+    { label: "Documente", value: "Certificat, CIV, RCA, buletin" },
+  ],
+  processTitle: "Cum decurge vizita",
+  steps: [
+    "Faci o programare telefonic.",
+    "Vii cu mașina la ora stabilită.",
+    "Se fac verificările tehnice și măsurătorile necesare.",
+    "Primești rezultatul și explicațiile necesare.",
+  ],
+  ctaTitle: "Ai actele pregătite?",
+  ctaText: "Pentru ITP ai nevoie de certificat de înmatriculare, cartea de identitate a vehiculului, RCA valabil și buletin. Dacă nu ești sigur, sună înainte.",
+};
+---
+
+<Layout title="ITP Botoșani | IanyRoute" description="ITP autorizat în Botoșani, cu programare telefonică, verificări tehnice și rezultat comunicat clar.">
+  <Header />
+  <main>
+    <ServiceDetailPage service={service} />
+  </main>
+  <Footer />
+</Layout>

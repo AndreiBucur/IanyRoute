@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ServiceDetailPage from "../../components/ServiceDetailPage.astro";
+
+const service = {
+  eyebrow: "Mecanică auto",
+  title: "Lucrări mecanice pentru întreținerea mașinii.",
+  intro: "La IanyRoute poți programa verificări și lucrări de mecanică auto pentru probleme uzuale: revizii, frâne, suspensie, distribuție, ambreiaj și alte intervenții de întreținere. Verificăm simptomele și discutăm pașii potriviți pentru mașina ta.",
+  image: "/images/car-service-1.jpg",
+  imageAlt: "Mecanic auto lucrând la o mașină în service",
+  facts: [
+    { label: "Lucrări", value: "Revizii și reparații uzuale" },
+    { label: "Verificări", value: "Frâne, suspensie, distribuție, ambreiaj" },
+    { label: "Programări", value: "Telefonic" },
+  ],
+  processTitle: "Cum lucrăm",
+  steps: [
+    "Ascultăm problema și verificăm simptomele mașinii.",
+    "Analizăm componentele care pot cauza problema.",
+    "Discutăm despre lucrarea recomandată, în funcție de verificare.",
+    "După intervenție, îți explicăm ce s-a făcut la mașină.",
+  ],
+  ctaTitle: "Ai o problemă mecanică?",
+  ctaText: "Sună și spune-ne ce se întâmplă cu mașina. Stabilim când poți veni pentru o verificare în service.",
+};
+---
+
+<Layout title="Mecanică Auto | IanyRoute" description="Mecanică auto în Botoșani pentru revizii, frâne, suspensie, distribuție, ambreiaj și reparații uzuale.">
+  <Header />
+  <main>
+    <ServiceDetailPage service={service} />
+  </main>
+  <Footer />
+</Layout>

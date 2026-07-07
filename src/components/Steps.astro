@@ -3,17 +3,17 @@ const steps = [
   {
     number: "01",
     title: "Suni",
-    description: "Spui ce se intampla cu masina si stabilim ora potrivita.",
+    description: "Ne spui ce problemă are mașina și stabilim când poți veni la service.",
   },
   {
     number: "02",
-    title: "Verificam",
-    description: "Facem diagnoza, explicam problema si confirmam costul.",
+    title: "Verificăm",
+    description: "Analizăm simptomele, facem verificările necesare și discutăm despre lucrarea potrivită.",
   },
   {
     number: "03",
-    title: "Ridici masina",
-    description: "Primesti lucrarea terminata, devizul si garantia interventiei.",
+    title: "Ridici mașina",
+    description: "După intervenție sau verificare, primești explicațiile necesare despre ce s-a făcut sau ce urmează.",
   },
 ];
 ---
@@ -22,7 +22,8 @@ const steps = [
   <div class="container steps__inner">
     <div class="steps__header">
       <span class="eyebrow">Proces</span>
-      <h2 class="section-heading">Programarea ramane simpla.</h2>
+      <h2 class="section-heading">Programarea este simplă.</h2>
+      <a href="tel:+40752335641" class="btn btn--primary steps__cta">Sună și programează</a>
     </div>
 
     <div class="steps__list">
@@ -36,8 +37,6 @@ const steps = [
         </article>
       ))}
     </div>
-
-    <a href="tel:0700000000" class="btn btn--primary steps__cta">Suna si programeaza</a>
   </div>
 </section>
 
@@ -55,7 +54,7 @@ const steps = [
 
   .steps__header {
     display: grid;
-    gap: var(--sp-6);
+    gap: var(--sp-5);
   }
 
   .steps__list {

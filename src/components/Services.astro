@@ -3,22 +3,25 @@ import { withBase } from "../utils/paths";
 
 const services = [
   {
-    title: "Mecanica auto",
-    description: "Revizii, frane, suspensie, distributie, ambreiaj si interventii de intretinere pentru masini de zi cu zi.",
-    meta: "Deviz inainte de lucru",
-    image: withBase("images/car-service-1.jpg"),
+    title: "Mecanică auto",
+    description: "Revizii, frâne, suspensie, distribuție, ambreiaj și alte lucrări mecanice pentru întreținerea mașinii.",
+    meta: "Întreținere și reparații",
+    image: "/images/car-service-1.jpg",
+    href: "/servicii/mecanica",
   },
   {
-    title: "Electrica auto",
-    description: "Diagnoza computerizata, baterie, alternator, senzori, martori de bord si verificari pe instalatia electrica.",
-    meta: "Tester si verificari la fata locului",
-    image: withBase("images/car-service-2.jpg"),
+    title: "Electronică auto",
+    description: "Diagnoză computerizată, verificări pentru baterie, alternator, senzori, martori de bord și probleme electrice.",
+    meta: "Tester și verificări",
+    image: "/images/car-service-2.jpg",
+    href: "/servicii/electronica",
   },
   {
     title: "ITP autorizat",
-    description: "Inspectie tehnica periodica in statie autorizata, cu verificari complete si rezultat comunicat clar.",
-    meta: "Autorizat RAR",
-    image: withBase("images/car-lift.jpg"),
+    description: "Inspecție tehnică periodică pentru autoturisme, cu programare telefonică și verificări conform procedurii.",
+    meta: "Stație ITP",
+    image: "/images/car-lift.jpg",
+    href: "/servicii/itp",
   },
 ];
 ---
@@ -27,17 +30,18 @@ const services = [
   <div class="container services__layout">
     <div class="services__intro">
       <span class="eyebrow">Servicii</span>
-      <h2 class="section-heading">Un singur loc pentru probleme reale.</h2>
+      <h2 class="section-heading">Verificări și intervenții pentru probleme auto uzuale.</h2>
     </div>
 
     <div class="services__grid">
       {services.map((service, index) => (
-        <article
+        <a
           class:list={["service-card", index === 2 && "service-card--featured"]}
           id={index === 2 ? "itp" : undefined}
+          href={withBase(service.href)}
         >
           <div class="service-card__image" aria-hidden="true">
-            <img src={service.image} alt="" loading="lazy" />
+            <img src={withBase(service.image)} alt="" loading="lazy" />
           </div>
 
           <div class="service-card__panel">
@@ -55,7 +59,7 @@ const services = [
               </span>
             </div>
           </div>
-        </article>
+        </a>
       ))}
     </div>
   </div>
@@ -96,6 +100,15 @@ const services = [
     isolation: isolate;
   }
 
+  .service-card:hover .service-card__image img {
+    transform: scale(1.035);
+  }
+
+  .service-card:hover .service-card__arrow {
+    color: #ffffff;
+    border-color: rgb(255 255 255 / 0.22);
+  }
+
   .service-card__image,
   .service-card__panel {
     position: relative;
@@ -118,6 +131,7 @@ const services = [
     object-fit: cover;
     clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
     filter: saturate(0.95) contrast(1.04);
+    transition: transform var(--ease);
   }
 
   .service-card__panel {
