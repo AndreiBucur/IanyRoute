@@ -1,16 +1,28 @@
 ---
 import "../styles/global.css";
 import { withBase } from "../utils/paths";
+import { business, canonicalPath } from "../config/business";
 
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title = "IanyRoute | Service Auto Botoșani",
   description = "Service auto în Botoșani pentru mecanică, diagnoză auto, electronică și ITP. Programări telefonice pentru verificări și intervenții auto.",
+  image = "/images/car-service-1.jpg",
+  noindex = false,
+  schema,
 } = Astro.props;
+
+const canonical = new URL(canonicalPath(Astro.url.pathname), business.url);
+const socialImage = new URL(image, business.url);
+const gaId = import.meta.env.PUBLIC_GA_ID;
+const searchConsoleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 ---
 
 <!doctype html>
@@ -19,6 +31,20 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {searchConsoleVerification && <meta name="google-site-verification" content={searchConsoleVerification} />}
+    <meta name="robots" content={noindex ? "noindex,follow" : "index,follow,max-image-preview:large"} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content={business.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,8 +53,33 @@ const {
       rel="stylesheet"
     />
     <title>{title}</title>
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {gaId && <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>}
+    {gaId && (
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", gaId);
+      </script>
+    )}
   </head>
   <body>
     <slot />
+    {gaId && (
+      <script is:inline>
+        document.addEventListener("click", (event) => {
+          if (!(event.target instanceof Element)) return;
+          const link = event.target.closest("a");
+          if (!link || typeof window.gtag !== "function") return;
+          const href = link.getAttribute("href") || "";
+          let eventName;
+          if (href.startsWith("tel:")) eventName = "phone_click";
+          else if (href.startsWith("mailto:")) eventName = "email_click";
+          else if (href.includes("google") || href.includes("maps")) eventName = "maps_click";
+          if (eventName) window.gtag("event", eventName, { link_url: href, page_path: location.pathname });
+        });
+      </script>
+    )}
   </body>
 </html>

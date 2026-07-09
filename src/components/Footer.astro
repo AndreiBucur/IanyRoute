@@ -1,7 +1,8 @@
 ---
 import { withBase } from "../utils/paths";
+import { business } from "../config/business";
 
-const googleMapsUrl = "https://share.google/WmNputyuXMNomVOBL";
+const googleMapsUrl = business.mapsUrl;
 
 const serviceLinks = [
   { label: "ITP", href: "/servicii/itp" },
@@ -15,14 +16,14 @@ const serviceLinks = [
 const contactItems = [
   {
     label: "Programări",
-    value: "0752 335 641",
-    href: "tel:+40752335641",
+    value: business.telephoneDisplay,
+    href: `tel:${business.telephone}`,
     icon: "phone",
   },
   {
     label: "Email",
-    value: "ianyroute@yahoo.com",
-    href: "mailto:ianyroute@yahoo.com",
+    value: business.email,
+    href: `mailto:${business.email}`,
     icon: "mail",
   },
   {

@@ -1,12 +1,15 @@
 ---
 import { withBase } from "../utils/paths";
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
 
 interface ServiceDetail {
   eyebrow: string;
   title: string;
   intro: string;
-  image: string;
+  image: ImageMetadata;
   imageAlt: string;
+  breadcrumbLabel: string;
   facts: { label: string; value: string }[];
   processTitle: string;
   steps: string[];
@@ -22,6 +25,13 @@ const { service } = Astro.props;
 ---
 
 <article class="service-page">
+  <nav class="breadcrumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href={withBase("/")}>Acasă</a></li>
+      <li><a href={withBase("/#servicii")}>Servicii</a></li>
+      <li aria-current="page">{service.breadcrumbLabel}</li>
+    </ol>
+  </nav>
   <section class="service-hero">
     <div class="container service-hero__grid">
       <div>
@@ -39,7 +49,15 @@ const { service } = Astro.props;
         ))}
       </dl>
     </div>
-    <img src={withBase(service.image)} alt={service.imageAlt} />
+    <Picture
+      src={service.image}
+      alt={service.imageAlt}
+      formats={["avif", "webp"]}
+      widths={[640, 960, 1280, 1600]}
+      sizes="100vw"
+      loading="eager"
+      decoding="async"
+    />
   </section>
 
   <section class="service-section">
@@ -67,12 +85,28 @@ const { service } = Astro.props;
       <a class="btn btn--primary" href="tel:+40752335641">Sună pentru programare</a>
     </div>
   </section>
+
 </article>
 
 <style>
   .service-page {
     padding-top: 72px;
   }
+  .breadcrumbs { padding-top: 1rem; }
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    color: var(--c-text-light);
+    font-size: 0.86rem;
+    list-style: none;
+  }
+  .breadcrumbs li { margin: 0; padding: 0; }
+  .breadcrumbs li + li::before { content: "/"; margin-right: 0.45rem; }
+  .breadcrumbs a { color: var(--c-text-muted); }
+  .breadcrumbs a:hover { color: var(--c-primary); }
 
   .service-hero {
     position: relative;
@@ -88,12 +122,19 @@ const { service } = Astro.props;
     background: linear-gradient(90deg, rgb(23 25 29 / 0.92), rgb(23 25 29 / 0.78));
   }
 
-  .service-hero > img {
+  .service-hero > picture {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+  }
+
+  .service-hero > picture :global(img) {
+    display: block;
     object-fit: cover;
+    object-position: center;
+    width: 100%;
+    height: 100%;
     filter: saturate(0.9) contrast(1.05);
   }
 

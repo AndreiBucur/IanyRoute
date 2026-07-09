@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { withBase } from "../utils/paths";
+---
+
+<Layout title="Pagina nu a fost găsită | IanyRoute" description="Pagina solicitată nu există." noindex>
+  <Header />
+  <main class="not-found">
+    <div class="container">
+      <span class="eyebrow">Eroare 404</span>
+      <h1>Pagina nu a fost găsită.</h1>
+      <p>Adresa poate fi greșită sau pagina a fost mutată.</p>
+      <a class="btn btn--primary" href={withBase("/")}>Înapoi la pagina principală</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .not-found { min-height: 64vh; padding-block: 10rem 6rem; }
+  .not-found h1 { margin-top: 1rem; font-family: var(--font-display); font-size: clamp(2.5rem, 7vw, 5rem); text-transform: uppercase; }
+  .not-found p { margin-block: 1rem 2rem; color: var(--c-text-muted); }
+</style>

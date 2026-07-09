@@ -4,12 +4,14 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import ServiceDetailPage from "../../components/ServiceDetailPage.astro";
 import diagnosticsImage from "../../pictures/pexels-stockphotoartist-6473244.jpg";
+import { serviceSchema } from "../../utils/schema";
 
 const service = {
   eyebrow: "Electronică auto",
+  breadcrumbLabel: "Diagnoză și electronică",
   title: "Diagnoză pentru martori de bord și probleme electrice.",
   intro: "Verificăm erorile afișate în bord, bateria, alternatorul, senzorii și problemele electrice care pot apărea la pornire sau în mers. Testerul ajută la identificarea erorilor, iar verificările practice arată mai clar ce trebuie urmărit.",
-  image: diagnosticsImage.src,
+  image: diagnosticsImage,
   imageAlt: "Baterie auto verificată cu echipament electric",
   facts: [
     { label: "Diagnoză", value: "Computerizată" },
@@ -28,7 +30,7 @@ const service = {
 };
 ---
 
-<Layout title="Electronică Auto și Diagnoză | IanyRoute" description="Diagnoză auto și electronică auto în Botoșani pentru martori de bord, senzori, baterie, alternator și probleme electrice.">
+<Layout title="Diagnoză și Electronică Auto Botoșani | IanyRoute" description="Diagnoză auto și electronică auto în Botoșani pentru martori de bord, senzori, baterie, alternator și probleme electrice." schema={serviceSchema("Diagnoză și Electronică Auto Botoșani", service.intro, "/servicii/electronica/")}>
   <Header />
   <main>
     <ServiceDetailPage service={service} />

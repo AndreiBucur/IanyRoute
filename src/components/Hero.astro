@@ -1,5 +1,6 @@
 ---
 import heroImage from "../pictures/WhatsApp Image 2026-05-02 at 15.59.07 (9).jpeg";
+import { Picture } from "astro:assets";
 ---
 
 <section class="hero" id="hero">
@@ -32,11 +33,16 @@ import heroImage from "../pictures/WhatsApp Image 2026-05-02 at 15.59.07 (9).jpe
 
     <div class="hero__visual">
       <div class="hero__image-frame">
-        <img
+        <Picture
           class="hero__image"
-          src={heroImage.src}
+          src={heroImage}
           alt="Clădirea service-ului auto IanyRoute din Botoșani"
+          formats={["avif", "webp"]}
+          widths={[360, 540, 720, 940]}
+          sizes="(max-width: 900px) min(100vw - 48px, 470px), 470px"
           fetchpriority="high"
+          loading="eager"
+          decoding="async"
         />
       </div>
     </div>

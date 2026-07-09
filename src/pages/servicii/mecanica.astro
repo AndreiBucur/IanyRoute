@@ -4,12 +4,14 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import ServiceDetailPage from "../../components/ServiceDetailPage.astro";
 import mechanicsImage from "../../pictures/WhatsApp Image 2026-05-02 at 15.59.07 (1).jpeg";
+import { serviceSchema } from "../../utils/schema";
 
 const service = {
   eyebrow: "Mecanică auto",
+  breadcrumbLabel: "Mecanică auto",
   title: "Lucrări mecanice pentru întreținerea mașinii.",
   intro: "La IanyRoute poți programa verificări și lucrări de mecanică auto pentru probleme uzuale: revizii, frâne, suspensie, distribuție, ambreiaj și alte intervenții de întreținere. Verificăm simptomele și discutăm pașii potriviți pentru mașina ta.",
-  image: mechanicsImage.src,
+  image: mechanicsImage,
   imageAlt: "Motor auto aflat în reparație în atelier",
   facts: [
     { label: "Lucrări", value: "Revizii și reparații uzuale" },
@@ -28,7 +30,7 @@ const service = {
 };
 ---
 
-<Layout title="Mecanică Auto | IanyRoute" description="Mecanică auto în Botoșani pentru revizii, frâne, suspensie, distribuție, ambreiaj și reparații uzuale.">
+<Layout title="Mecanică Auto Botoșani | IanyRoute" description="Mecanică auto în Botoșani pentru revizii, frâne, suspensie, distribuție, ambreiaj și reparații uzuale." schema={serviceSchema("Mecanică Auto Botoșani", service.intro, "/servicii/mecanica/")}>
   <Header />
   <main>
     <ServiceDetailPage service={service} />

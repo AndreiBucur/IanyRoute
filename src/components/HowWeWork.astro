@@ -1,5 +1,6 @@
 ---
 import workshopImage from "../pictures/WhatsApp Image 2026-05-02 at 15.59.07 (9).jpeg";
+import { getImage } from "astro:assets";
 
 const points = [
   "Verificăm simptomele descrise de șofer.",
@@ -8,7 +9,8 @@ const points = [
   "Recomandăm pașii următori în funcție de problemă.",
 ];
 
-const backgroundImage = `url("${workshopImage.src}")`;
+const optimizedWorkshop = await getImage({ src: workshopImage, width: 1600, format: "webp", quality: 72 });
+const backgroundImage = `url("${optimizedWorkshop.src}")`;
 ---
 
 <section class="hww section section--dark" id="despre" style={`--hww-bg: ${backgroundImage};`}>

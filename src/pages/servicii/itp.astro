@@ -4,12 +4,14 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import ServiceDetailPage from "../../components/ServiceDetailPage.astro";
 import itpImage from "../../pictures/WhatsApp Image 2026-05-02 at 15.59.07 (2).jpeg";
+import { serviceSchema } from "../../utils/schema";
 
 const service = {
   eyebrow: "ITP",
+  breadcrumbLabel: "ITP Botoșani",
   title: "Inspecție tehnică periodică pentru autoturisme.",
   intro: "Pentru ITP ai nevoie de documentele mașinii, RCA valabil și o programare telefonică. Verificările se fac conform procedurii, iar la final primești rezultatul inspecției.",
-  image: itpImage.src,
+  image: itpImage,
   imageAlt: "Autoturism verificat într-o stație ITP",
   facts: [
     { label: "Durată", value: "Aproximativ 30-45 min" },
@@ -28,7 +30,7 @@ const service = {
 };
 ---
 
-<Layout title="ITP Botoșani | IanyRoute" description="ITP autorizat în Botoșani, cu programare telefonică, verificări tehnice și rezultat comunicat clar.">
+<Layout title="ITP Botoșani | IanyRoute" description="ITP autorizat în Botoșani, cu programare telefonică, verificări tehnice și rezultat comunicat clar." schema={serviceSchema("ITP Botoșani", service.intro, "/servicii/itp/")}>
   <Header />
   <main>
     <ServiceDetailPage service={service} />
