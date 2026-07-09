@@ -10,7 +10,7 @@ This document gives an LLM the full website context and structure needed to gene
 - Core services: auto mechanics, auto electronics / diagnostics, authorized ITP inspection
 - Primary phone / bookings: 0752 335 641
 - Phone link format: `tel:+40752335641`
-- Email shown in footer: contact@ianyroute.ro
+- Email shown in footer: ianyroute@yahoo.com
 - Hours: Monday to Saturday, 08:00 - 17:00
 - Google Maps link: https://share.google/WmNputyuXMNomVOBL
 - Current site language: Romanian
@@ -554,7 +554,7 @@ Programari
 0752 335 641
 
 Email
-contact@ianyroute.ro
+ianyroute@yahoo.com
 
 Locatie
 Vezi pe Google Maps
@@ -583,7 +583,7 @@ Copy needed:
 
 Notes:
 
-- README says placeholder contact details should be replaced before launch, especially `contact@ianyroute.ro` if it is not final.
+- README says placeholder contact details should be replaced before launch, especially `ianyroute@yahoo.com` if it is not final.
 
 ## SEO and Local Search Notes
 
@@ -650,4 +650,3 @@ Each section should include:
 - CTA text, if used
 - Card titles and descriptions, if used
 - Metadata, if used
-

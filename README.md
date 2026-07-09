@@ -60,4 +60,4 @@ Recommended build settings:
 - Output directory: `dist`
 - Node version: `22.12.0` or newer
 
-Before going live, replace placeholder contact details such as `contact@ianyroute.ro` with the final business information.
+Before going live, replace placeholder contact details such as `ianyroute@yahoo.com` with the final business information.

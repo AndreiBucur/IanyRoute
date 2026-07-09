@@ -3,13 +3,14 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import ServiceDetailPage from "../../components/ServiceDetailPage.astro";
+import diagnosticsImage from "../../pictures/pexels-stockphotoartist-6473244.jpg";
 
 const service = {
   eyebrow: "Electronică auto",
   title: "Diagnoză pentru martori de bord și probleme electrice.",
   intro: "Verificăm erorile afișate în bord, bateria, alternatorul, senzorii și problemele electrice care pot apărea la pornire sau în mers. Testerul ajută la identificarea erorilor, iar verificările practice arată mai clar ce trebuie urmărit.",
-  image: "/images/car-service-2.jpg",
-  imageAlt: "Diagnoză auto computerizată într-un service auto",
+  image: diagnosticsImage.src,
+  imageAlt: "Baterie auto verificată cu echipament electric",
   facts: [
     { label: "Diagnoză", value: "Computerizată" },
     { label: "Verificări", value: "Baterie, alternator, senzori" },

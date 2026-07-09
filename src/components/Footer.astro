@@ -21,8 +21,8 @@ const contactItems = [
   },
   {
     label: "Email",
-    value: "contact@ianyroute.ro",
-    href: "mailto:contact@ianyroute.ro",
+    value: "ianyroute@yahoo.com",
+    href: "mailto:ianyroute@yahoo.com",
     icon: "mail",
   },
   {
@@ -34,15 +34,17 @@ const contactItems = [
 ];
 
 const homeHref = withBase();
+const currentYear = new Date().getFullYear();
 ---
 
 <footer class="footer" role="contentinfo">
   <div class="container footer__main">
     <section class="footer__column footer__brand" aria-labelledby="footer-brand">
       <a href={homeHref} class="footer__logo" id="footer-brand" aria-label="IanyRoute acasa">
-        Iany<strong>Route</strong>
+        <span>Iany<strong>Route</strong></span>
       </a>
       <p>Service auto în Botoșani pentru mecanică, electronică auto, diagnoză și ITP. Programări telefonice pentru verificări și intervenții auto.</p>
+      <p class="footer__copyright">&copy; {currentYear} IanyRoute. Toate drepturile rezervate.</p>
     </section>
 
     <nav class="footer__column footer__services" aria-label="Servicii footer">
@@ -107,24 +109,6 @@ const homeHref = withBase();
     </section>
   </div>
 
-  <div class="footer__bar">
-    <div class="container footer__bar-inner">
-      <a href={homeHref} class="footer__bar-logo" aria-label="IanyRoute acasa">
-        <span aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-            <rect x="2" y="2" width="26" height="26" rx="7" fill="currentColor"/>
-            <path d="M7 18.5L9.4 12H20.6L23 18.5" stroke="var(--c-text-inverted)" stroke-width="2" stroke-linecap="round"/>
-            <path d="M8 18.5H22" stroke="var(--c-text-inverted)" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="10.4" cy="19.2" r="1.7" fill="var(--c-text-inverted)"/>
-            <circle cx="19.6" cy="19.2" r="1.7" fill="var(--c-text-inverted)"/>
-          </svg>
-        </span>
-        Iany<strong>Route</strong>
-      </a>
-      <span>&copy; 2026 IanyRoute. Toate drepturile rezervate.</span>
-      <a class="footer__bar-phone" href="tel:+40752335641">Programări: 0752 335 641</a>
-    </div>
-  </div>
 </footer>
 
 <style>
@@ -201,6 +185,13 @@ const homeHref = withBase();
     color: var(--c-text-muted);
     font-size: 0.96rem;
     line-height: 1.65;
+  }
+
+  .footer__brand .footer__copyright {
+    margin-top: var(--sp-5);
+    color: var(--c-text-light);
+    font-size: 0.82rem;
+    line-height: 1.5;
   }
 
   .footer__services ul {
@@ -296,57 +287,6 @@ const homeHref = withBase();
     filter: saturate(0.88) contrast(1.04);
   }
 
-  .footer__bar {
-    position: relative;
-    z-index: 1;
-    background: #ffffff;
-    border-top: 1px solid var(--c-border);
-    box-shadow: 0 -16px 36px rgb(20 25 33 / 0.04);
-  }
-
-  .footer__bar-inner {
-    display: grid;
-    grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
-    gap: var(--sp-6);
-    align-items: center;
-    padding-block: var(--sp-6);
-    color: var(--c-text-light);
-    font-size: 0.86rem;
-  }
-
-  .footer__bar-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-3);
-    justify-self: start;
-    color: var(--c-text);
-    font-family: var(--font-display);
-    font-size: 1.18rem;
-    font-weight: var(--fw-bold);
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .footer__bar-logo span {
-    color: var(--c-primary);
-    display: inline-flex;
-  }
-
-  .footer__bar-logo strong {
-    color: var(--c-primary);
-  }
-
-  .footer__bar-phone {
-    justify-self: end;
-    color: var(--c-text-muted);
-    font-weight: var(--fw-semi);
-    transition: color var(--ease);
-  }
-
-  .footer__bar-phone:hover {
-    color: var(--c-primary);
-  }
-
   @media (max-width: 980px) {
     .footer__main {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -356,14 +296,6 @@ const homeHref = withBase();
       grid-column: 1 / -1;
     }
 
-    .footer__bar-inner {
-      grid-template-columns: 1fr;
-      justify-items: start;
-    }
-
-    .footer__bar-phone {
-      justify-self: start;
-    }
   }
 
   @media (max-width: 640px) {
