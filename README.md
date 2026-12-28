@@ -1,6 +1,6 @@
 # IanyRoute Astro
 
-Static Astro website for IanyRoute, a car service landing page for Botosani.
+[IanyRoute](https://ianyroute.ro/) is an automotive service website for Botoșani, Romania. It uses Astro and deploys to GitHub Pages.
 
 ## Requirements
 
@@ -39,16 +39,7 @@ npm run preview
 
 ### GitHub Pages
 
-This repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml`.
-
-1. Push the project to a GitHub repository.
-2. In GitHub, open `Settings` -> `Pages`.
-3. Set `Build and deployment` -> `Source` to `GitHub Actions`.
-4. Push to the `main` branch, or run the `Deploy to GitHub Pages` workflow manually.
-
-The workflow builds the site with `BASE_PATH` set to the repository name, which is required for project pages such as `https://username.github.io/IanyRouteAstro/`.
-
-For a custom domain or a `username.github.io` repository, set `BASE_PATH=/` when building.
+The [deployment workflow](.github/workflows/deploy.yml) builds and publishes the site on pushes to `main` or when started manually. The custom domain serves the site at the root path. The default `BASE_PATH` is `/`. For a subdirectory deployment, set `BASE_PATH` to the target path before building.
 
 ### Other Static Hosts
 
@@ -59,5 +50,3 @@ Recommended build settings:
 - Build command: `npm run build`
 - Output directory: `dist`
 - Node version: `22.12.0` or newer
-
-Before going live, replace placeholder contact details such as `ianyroute@yahoo.com` with the final business information.
